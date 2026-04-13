@@ -1,0 +1,6 @@
+{
+    "terminal.integrated.shellArgs.windows": ["/k", "chcp 65001"],
+    "code-runner.executorMap": {
+        "cpp": "cd $dir && g++ -finput-charset=utf-8 -fexec-charset=utf-8 $fileName -o $fileNameWithoutExt && .\\$fileNameWithoutExt"
+    }
+}
