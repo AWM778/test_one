@@ -4,12 +4,11 @@
 struct back{int back_value=0;bool back_status=false;};
 class  queue
 {
-    int queue[MAXQUEUE];//æ•°ç»„å­˜æ”¾é˜Ÿåˆ—å…ƒç´ 
-    int queue_length=0;//å…ƒç´ çš„ä¸ªæ•?
-    int head_pointer=0;//é˜Ÿé??
-    int tail_pointer=0;//é˜Ÿå°¾
+    int queue[MAXQUEUE];
+    int queue_length=0;//
+    int head_pointer=0;//
+    int tail_pointer=0;//
 public:
-    /*ä»Žé˜Ÿå°¾æ’å…¥å…ƒç´? */
     bool insert_element(int*elements,int quantity)
     {
         if((quantity>0)&&((queue_length+quantity)<=MAXQUEUE))
@@ -31,7 +30,7 @@ public:
         
     }
 
-    /*ä»Žé˜Ÿé¦–å–å…ƒç´ */
+    /*??????*/
     back get_element(void)
     {
         back pos;
@@ -52,15 +51,52 @@ public:
 
 
 };
-int main()
+int ma};
+
+/**
+ * @brief ?????????????
+ * @param array ??????
+ * @param count ????????????
+ */
+void printQueueElements(queue& array, int count)
 {
-        queue array;
+        for(int i=0;i<count;i++)
+        {
+                std::cout<<array.get_element().back_value;
+        }
+}
+
+/**
+ * @brief ?????????????
+ * @param array ??????
+ * @param elements ??????????
+ * @param quantity ????????
+ * @param printCount ??????????
+ */
+void runQueueTest(queue& array, int* elements, int quantity, int printCount)
+{
+        bool state=array.insert_element(elements, quantity);
+        if(state==true)
+        {
+                std::cout<<"????"<<std::endl;
+                printQueueElements(array, printCount);
+                std::cout<<std::endl;
+                printQueueElements(array, printCount);
+                std::cout<<std::endl;
+        }
+        else
+        {
+                std::cout<<"????"<<std::endl;
+        }
+}
+
+int main()queue array;
         int test[100]={1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9
         ,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9,10};
         bool state=array.insert_element(test,100);
         if(state==true)
         {
-            std::cout<<"²åÈë³É¹¦"<<std::endl;
+            std::cout<<"?"<<std::endl;
             for(int i=0;i<10;i++)
             {
                 std::cout<<array.get_element().back_value;
@@ -74,13 +110,13 @@ int main()
         }
         else
         {
-            std::cout<<"²åÈëÊ§°Ü"<<std::endl;
+            std::cout<<"?"<<std::endl;
         }
 
         state=array.insert_element(test,1);
         if(state==true)
         {
-            std::cout<<"²åÈë³É¹¦"<<std::endl;
+            std::cout<<"?"<<std::endl;
             for(int i=0;i<100;i++)
             {
                 std::cout<<array.get_element().back_value;
@@ -88,7 +124,7 @@ int main()
         }
         else
         {
-            std::cout<<"²åÈëÊ§°Ü"<<std::endl;
+            std::cout<<"?"<<std::endl;
         }
         while(1);
         return 0;
